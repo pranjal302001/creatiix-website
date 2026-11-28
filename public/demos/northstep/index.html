@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Northstep Academy · Borivali West, Mumbai (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Northstep Academy: demo website by CREATIIX */
+:root{--ind:#3A3F94;--ind2:#4A50AE;--soft:#ECEDFA;--amber:#F2A541;--ink:#1B1D3A;--muted:#62657F;--line:#E0E1EE;--bg:#F7F7FC;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.demo-bar b{color:var(--amber)}
+header{position:sticky;top:0;z-index:20;background:rgba(247,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-weight:800;font-size:20px;color:var(--ind);display:flex;align-items:center;gap:10px}
+.brand svg{width:32px;height:32px}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--ind2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ind);color:#fff;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:12px 22px}
+.btn:hover{background:var(--ind2)}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ind);border:1.5px solid var(--line)}
+.hero{background:linear-gradient(160deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:80px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#C27A14}
+.hero h1{font-size:clamp(36px,5vw,60px);margin:14px 0 16px}
+.hero h1 span{color:var(--ind)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--muted)}
+.facts b{display:block;font-size:20px;color:var(--ink)}
+.card-hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(58,63,148,.12)}
+.card-hero h3{font-size:18px;margin-bottom:4px}
+.card-hero .slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;font-size:15px}
+.card-hero .slot span{font-size:12px;font-weight:700;color:var(--ind);background:var(--soft);padding:4px 10px;border-radius:999px;white-space:nowrap}
+section{padding:84px 0}
+.head{max-width:620px;margin-bottom:36px}
+.head h2{font-size:clamp(28px,3.6vw,40px);margin-top:10px}
+.head p{color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.c-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.c-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(58,63,148,.10)}
+.c-card i{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:20px}
+.c-card h3{font-size:17px}
+.c-card p{font-size:14px;color:var(--muted)}
+.c-card small{font-size:12px;font-weight:700;color:var(--ind)}
+.c-card button{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--ind);font-weight:700;font-size:14px;padding:4px 0}
+.batches{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto}
+.why .grid{grid-template-columns:repeat(3,1fr)}
+.why .item b{display:block;font-size:17px;margin-bottom:4px}
+.why .item p{color:var(--muted);font-size:15px}
+#demo{background:var(--soft)}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.book form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+select,input{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--ind);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:var(--muted)}
+.done{display:none;text-align:center;padding:30px 10px}
+.done.show{display:block}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--soft);color:var(--ind);display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800}
+.info{display:flex;flex-direction:column;gap:14px}
+.info div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.info b{display:block}
+.info p{color:var(--muted);font-size:15px}
+.faq{max-width:780px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--ind);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+footer{background:var(--ink);color:#C9CBE0;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap,.book{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .why .grid{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+@media (max-width:520px){
+  .grid,.two{grid-template-columns:1fr}
+  header .btn{padding:10px 16px;font-size:14px}
+  .wrap{padding:0 18px}
+  th,td{padding:12px 10px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo website</b> built by CREATIIX. Northstep Academy is fictional; no real institute or teacher.</div>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Northstep Academy home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3A3F94"/><path d="M8 23h5v-4h5v-4h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 11l4 4-4 4" fill="none" stroke="#F2A541" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Northstep
+  </a>
+  <nav><a href="#courses">Courses</a><a href="#batches">Batches</a><a href="#why">Why us</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#demo">Book a demo class</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="eyebrow">Coaching classes · Borivali West</p>
+    <h1>Understand it once, <span>remember it for the exam.</span></h1>
+    <p class="lead">Maths and Science for Class 8 to 12, plus JEE and NEET foundation. Small batches, a test every week and a progress report to parents on WhatsApp.</p>
+    <div class="ctas"><a class="btn amber" href="#demo">Book a demo class</a><a class="btn ghost" href="#courses">See courses</a></div>
+    <div class="facts"><span><b>CBSE · SSC · ICSE</b>All three boards</span><span><b>Weekly</b>tests and reports</span><span><b>5 min</b>from Borivali station</span></div>
+  </div>
+  <div class="card-hero" aria-label="Upcoming demo classes">
+    <h3>Upcoming demo classes</h3>
+    <p class="note">Tap one to book a seat</p>
+    <a class="slot" href="#demo" data-quick="Saturday 8:00 AM|Morning">Saturday · 8:00 AM <span>Morning batch</span></a>
+    <a class="slot" href="#demo" data-quick="Saturday 5:30 PM|Evening">Saturday · 5:30 PM <span>Evening batch</span></a>
+    <a class="slot" href="#demo" data-quick="Sunday 9:00 AM|Weekend">Sunday · 9:00 AM <span>Weekend batch</span></a>
+  </div>
+</div></div>
+
+<section id="courses"><div class="wrap">
+  <div class="head"><p class="eyebrow">Courses</p><h2>Pick the class, we'll match the batch</h2><p>Every course has weekly tests, printed notes and a doubt desk in the app. The counsellor shares fee details after the demo class.</p></div>
+  <div class="grid" id="c-grid"></div>
+</div></section>
+
+<section class="batches" id="batches"><div class="wrap">
+  <div class="head"><p class="eyebrow">Batch timings</p><h2>Fits around school</h2><p>Morning batches for students with afternoon school, evening batches for the rest, and a weekend batch for JEE Foundation.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Batch</th><th>Days</th><th>Time</th><th>Courses</th></tr></thead>
+    <tbody>
+      <tr><td><b>Morning</b></td><td>Mon to Sat</td><td>7 AM to 9 AM</td><td>Class 8 to 12</td></tr>
+      <tr><td><b>Evening</b></td><td>Mon to Sat</td><td>5:30 PM to 8:30 PM</td><td>Class 8 to 12, NEET Foundation</td></tr>
+      <tr><td><b>Weekend</b></td><td>Sat and Sun</td><td>9 AM to 1 PM</td><td>JEE Foundation</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="why" id="why"><div class="wrap">
+  <div class="head"><p class="eyebrow">Why families choose us</p><h2>Small batches, steady progress</h2></div>
+  <div class="grid">
+    <div class="item"><b>Every student is seen</b><p>Batches are kept small, so teachers know each student's weak topics by name.</p></div>
+    <div class="item"><b>A test every week</b><p>Short tests catch gaps early, long before the board exam.</p></div>
+    <div class="item"><b>Parents in the loop</b><p>Attendance and test scores reach parents on WhatsApp every Sunday.</p></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap book">
+  <div>
+    <div class="head"><p class="eyebrow">Demo class</p><h2>Sit in one class before you decide.</h2><p>Pick the course, board and batch. We'll confirm the seat on WhatsApp.</p></div>
+    <div class="info">
+      <div><b>Timings</b><p>Monday to Saturday, 7 AM to 9 PM. Weekend batch on Saturday and Sunday.</p></div>
+      <div><b>Where</b><p>Borivali West, a 5 minute walk from the station.</p></div>
+    </div>
+  </div>
+  <form id="bk" novalidate>
+    <div id="bk-fields" style="display:flex;flex-direction:column;gap:16px">
+      <div><label for="b-c">Course</label><select id="b-c"></select></div>
+      <div><label>Board</label><div class="chips" id="b-board" role="group" aria-label="Board"></div></div>
+      <div><label>Batch</label><div class="chips" id="b-batch" role="group" aria-label="Batch"></div></div>
+      <div class="two">
+        <div><label for="b-n">Student's name</label><input id="b-n" autocomplete="off" placeholder="Aryan Mehta"></div>
+        <div><label for="b-p">Parent's phone</label><input id="b-p" inputmode="tel" autocomplete="off" placeholder="98765 43210"></div>
+      </div>
+      <p class="note" id="b-err" style="color:#B4442D;display:none">Please add the student's name and a 10 digit phone number.</p>
+      <button class="btn" type="submit">Book the demo class</button>
+      <p class="note">This is a demo. Nothing is booked or sent.</p>
+    </div>
+    <div class="done" id="bk-done" aria-live="polite">
+      <div class="tick">✓</div>
+      <h3 id="d-title">Seat booked</h3>
+      <p class="note" id="d-text" style="margin-top:6px"></p>
+      <button class="btn ghost" type="button" id="b-again" style="margin-top:18px">Book another</button>
+    </div>
+  </form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><p class="eyebrow">Questions</p><h2>Asked often</h2></div>
+  <div class="faq">
+    <details><summary>What are the fees?</summary><p>Fees depend on the course and batch. The counsellor explains them after the demo class, so you can decide calmly.</p></details>
+    <details><summary>How big is a batch?</summary><p>Batches are kept small so the teacher can check every student's work in class.</p></details>
+    <details><summary>What if my child misses a class?</summary><p>Notes for the day go up in the student app, and the teacher can clear doubts in the next class.</p></details>
+    <details><summary>Will parents know how my child is doing?</summary><p>Yes. A WhatsApp report with attendance and the week's test score goes out every Sunday.</p></details>
+    <details><summary>Which board do you teach?</summary><p>CBSE, SSC and ICSE. Students of each board are taught from their own syllabus.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Northstep Academy</b> · Borivali West, Mumbai · Mon to Sat, 7 AM to 9 PM</span>
+  <span>Demo website by <b>CREATIIX</b>. Fictional institute.</span>
+</div></footer>
+
+<script>
+const C = [
+  ['📐','Class 8 to 10','Maths and Science','Clear basics, weekly tests and full board exam practice.'],
+  ['🔬','Class 11 to 12 Science','Physics, Chemistry, Maths, Biology','Board syllabus, taught with entrance exams in mind.'],
+  ['🚀','JEE Foundation','Class 9 and 10','Problem solving in Maths and Physics, a step ahead of school.'],
+  ['🧬','NEET Foundation','Class 9 and 10','Strong Biology and Chemistry basics for medical entrance later.'],
+];
+const BOARDS = ['CBSE','SSC','ICSE'];
+const BATCHES = {Morning:'Saturday 8:00 AM',Evening:'Saturday 5:30 PM',Weekend:'Sunday 9:00 AM'};
+const $ = (s) => document.querySelector(s);
+const state = {board:'CBSE', batch:'Evening'};
+
+$('#c-grid').innerHTML = C.map(([i,t,s,d]) => `<div class="c-card"><i aria-hidden="true">${i}</i><h3>${t}</h3><small>${s}</small><p>${d}</p><button type="button" data-c="${t}">Book a demo →</button></div>`).join('');
+$('#b-c').innerHTML = C.map(([,t]) => `<option>${t}</option>`).join('');
+
+function chips(){
+  $('#b-board').innerHTML = BOARDS.map(b => `<button type="button" class="chip" data-board="${b}" aria-pressed="${b===state.board}">${b}</button>`).join('');
+  $('#b-batch').innerHTML = Object.keys(BATCHES).map(b => `<button type="button" class="chip" data-batch="${b}" aria-pressed="${b===state.batch}">${b}</button>`).join('');
+}
+chips();
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-board],[data-batch],[data-c],[data-quick]');
+  if(!b) return;
+  if(b.dataset.board){ state.board = b.dataset.board; chips(); }
+  if(b.dataset.batch){ state.batch = b.dataset.batch; if(b.dataset.batch==='Weekend') $('#b-c').value = 'JEE Foundation'; chips(); }
+  if(b.dataset.c){ $('#b-c').value = b.dataset.c; if(b.dataset.c==='JEE Foundation') state.batch = 'Weekend'; else if(state.batch==='Weekend') state.batch = 'Evening'; chips(); location.hash = 'demo'; }
+  if(b.dataset.quick){ state.batch = b.dataset.quick.split('|')[1]; if(state.batch==='Weekend') $('#b-c').value = 'JEE Foundation'; chips(); }
+});
+$('#b-c').addEventListener('change', () => { if($('#b-c').value==='JEE Foundation'){ state.batch='Weekend'; } else if(state.batch==='Weekend'){ state.batch='Evening'; } chips(); });
+
+$('#bk').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#b-n').value.trim(), phone = $('#b-p').value.replace(/\D/g,'');
+  if(!name || phone.length < 10){ $('#b-err').style.display='block'; return; }
+  $('#b-err').style.display='none';
+  $('#d-title').textContent = `Seat booked for ${name.split(' ')[0]}`;
+  $('#d-text').textContent = `${$('#b-c').value} (${state.board}) · demo class ${BATCHES[state.batch]}. In a real setup a WhatsApp confirmation would reach the parent now. This is a demo, so nothing was booked.`;
+  $('#bk-fields').style.display='none'; $('#bk-done').classList.add('show');
+});
+$('#b-again').addEventListener('click', () => { $('#bk').reset(); $('#bk-fields').style.display='flex'; $('#bk-done').classList.remove('show'); });
+</script>
+</body>
+</html>

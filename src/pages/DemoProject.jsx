@@ -13,6 +13,7 @@ import AgentDemo from '../components/demo/AgentDemo';
 import AppPrototype from '../components/demo/AppPrototype';
 import ContentDemo from '../components/demo/ContentDemo';
 import SocialDemo from '../components/demo/SocialDemo';
+import IndustrySwitcher from '../components/demo/IndustrySwitcher';
 import portfolioData from '../data/portfolioData.json';
 
 const STATUS = {
@@ -75,6 +76,8 @@ export default function DemoProject() {
             >
                 <span className="glass px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink/70">Fictional business · not client work</span>
             </PageHeader>
+
+            <IndustrySwitcher active="property" />
 
             <i className="glow glow-orange w-[34rem] h-[34rem] -right-60 top-[30%]" />
             <i className="glow glow-flame w-[40rem] h-[30rem] -left-72 top-[62%]" />

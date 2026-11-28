@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pearlfield Dental Studio · Vile Parle East, Mumbai (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Pearlfield Dental Studio: demo website by CREATIIX */
+:root{--blue:#1D4E89;--blue2:#245C9E;--mint:#E8F4F1;--mint2:#CFE8E1;--coral:#E8735A;--ink:#16223A;--muted:#5E6B80;--line:#DCE5EC;--bg:#F6F9FB;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.demo-bar b{color:#7ED3C1}
+header{position:sticky;top:0;z-index:20;background:rgba(246,249,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-weight:800;font-size:20px;color:var(--blue);display:flex;align-items:center;gap:10px}
+.brand svg{width:32px;height:32px}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--blue2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:12px 22px}
+.btn:hover{background:var(--blue2)}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--line)}
+.hero{background:linear-gradient(160deg,#fff 0%,var(--mint) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:80px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--coral)}
+.hero h1{font-size:clamp(36px,5vw,60px);margin:14px 0 16px;color:var(--ink)}
+.hero h1 span{color:var(--blue)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--muted)}
+.facts b{display:block;font-size:20px;color:var(--ink)}
+.card-hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(29,78,137,.12)}
+.card-hero h3{font-size:18px;margin-bottom:4px}
+.card-hero .slot{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;font-size:15px}
+.card-hero .slot span{font-size:12px;font-weight:700;color:#0F6B57;background:var(--mint);padding:4px 10px;border-radius:999px}
+section{padding:84px 0}
+.head{max-width:620px;margin-bottom:36px}
+.head h2{font-size:clamp(28px,3.6vw,40px);margin-top:10px}
+.head p{color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.t-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.t-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(29,78,137,.10)}
+.t-card i{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-style:normal;font-size:20px}
+.t-card h3{font-size:17px}
+.t-card p{font-size:14px;color:var(--muted)}
+.t-card button{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;padding:4px 0}
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why .grid{grid-template-columns:repeat(3,1fr)}
+.why .item{padding:6px 0}
+.why .item b{display:block;font-size:17px;margin-bottom:4px}
+.why .item p{color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;counter-increment:s}
+.steps div::before{content:"0" counter(s);display:block;font-weight:800;color:var(--coral);font-size:14px;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}
+.steps p{font-size:14px;color:var(--muted)}
+#book{background:var(--mint)}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.book form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+select,input{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:var(--muted)}
+.done{display:none;text-align:center;padding:30px 10px}
+.done.show{display:block}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--mint);color:#0F6B57;display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800}
+.info{display:flex;flex-direction:column;gap:14px}
+.info div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.info b{display:block}
+.info p{color:var(--muted);font-size:15px}
+.faq{max-width:780px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--blue);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+footer{background:var(--ink);color:#C9D3E0;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap,.book{grid-template-columns:1fr}
+  .grid,.steps{grid-template-columns:1fr 1fr}
+  .why .grid{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+@media (max-width:520px){
+  .grid,.steps{grid-template-columns:1fr}
+  header .btn{padding:10px 16px;font-size:14px}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo website</b> built by CREATIIX. Pearlfield Dental Studio is fictional; no real clinic or dentist.</div>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Pearlfield Dental Studio home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1D4E89"/><path d="M10.5 9c-2.2 0-3.5 1.8-3.5 4.2 0 2.3 1 3.8 1.7 6 .6 2 1 4.8 2.4 4.8 1.6 0 1.6-4.4 4.9-4.4s3.3 4.4 4.9 4.4c1.4 0 1.8-2.8 2.4-4.8.7-2.2 1.7-3.7 1.7-6C25 10.8 23.7 9 21.5 9c-2 0-3.2 1.3-5.5 1.3S12.5 9 10.5 9z" fill="#fff"/></svg>
+    Pearlfield
+  </a>
+  <nav><a href="#treatments">Treatments</a><a href="#why">Why us</a><a href="#visit">Your visit</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#book">Book a visit</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="eyebrow">Dental clinic · Vile Parle East</p>
+    <h1>Gentle dental care, <span>on your time.</span></h1>
+    <p class="lead">Check-ups, cleaning, braces, root canals and kids' dentistry, with evening slots for working people and an emergency slot kept free every day.</p>
+    <div class="ctas"><a class="btn coral" href="#book">Book an appointment</a><a class="btn ghost" href="#treatments">See treatments</a></div>
+    <div class="facts"><span><b>Mon to Sat</b>10 AM to 8 PM</span><span><b>3 min</b>from Vile Parle station</span><span><b>Daily</b>emergency slot</span></div>
+  </div>
+  <div class="card-hero" aria-label="Next open slots">
+    <h3>Next open slots</h3>
+    <p class="note">Tap one to book it</p>
+    <a class="slot" href="#book" data-quick="Today|6:30 PM">Today · 6:30 PM <span>Emergency</span></a>
+    <a class="slot" href="#book" data-quick="Tomorrow|11:00 AM">Tomorrow · 11:00 AM <span>Open</span></a>
+    <a class="slot" href="#book" data-quick="Tomorrow|5:00 PM">Tomorrow · 5:00 PM <span>Open</span></a>
+    <a class="slot" href="#book" data-quick="Saturday|10:30 AM">Saturday · 10:30 AM <span>Open</span></a>
+  </div>
+</div></div>
+
+<section id="treatments"><div class="wrap">
+  <div class="head"><p class="eyebrow">Treatments</p><h2>Everything your teeth need, under one roof</h2><p>The dentist explains every step and the cost before starting. No surprises.</p></div>
+  <div class="grid" id="t-grid"></div>
+</div></section>
+
+<section class="why" id="why"><div class="wrap">
+  <div class="head"><p class="eyebrow">Why patients stay</p><h2>Calm, clean and on time</h2></div>
+  <div class="grid">
+    <div class="item"><b>You are seen on time</b><p>Appointments are spaced out, so the waiting room stays empty.</p></div>
+    <div class="item"><b>Sterilised, every time</b><p>Every instrument is sterilised and sealed for each patient.</p></div>
+    <div class="item"><b>Reminders on WhatsApp</b><p>A message the day before, and a nudge when your check-up is due.</p></div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <div class="head"><p class="eyebrow">Your visit</p><h2>From booking to a better smile</h2></div>
+  <div class="steps">
+    <div><b>Book online</b><p>Pick a treatment and a time that suits you. It takes under a minute.</p></div>
+    <div><b>Get a confirmation</b><p>A WhatsApp message with the time and directions, and a reminder before.</p></div>
+    <div><b>Check-up and plan</b><p>The dentist checks, explains what is needed and what it costs.</p></div>
+    <div><b>Treatment and follow-up</b><p>Care tips after the visit, and a reminder when it is time to come back.</p></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap book">
+  <div>
+    <div class="head"><p class="eyebrow">Book an appointment</p><h2>Pick a time. We'll confirm on WhatsApp.</h2><p>In pain right now? Choose "Tooth pain" and take today's emergency slot.</p></div>
+    <div class="info">
+      <div><b>Timings</b><p>Monday to Saturday, 10 AM to 8 PM. Closed on Sunday.</p></div>
+      <div><b>Where</b><p>Vile Parle East, a 3 minute walk from the station.</p></div>
+    </div>
+  </div>
+  <form id="bk" novalidate>
+    <div id="bk-fields" style="display:flex;flex-direction:column;gap:16px">
+      <div><label for="b-t">Treatment</label><select id="b-t"></select></div>
+      <div><label>Day</label><div class="chips" id="b-day" role="group" aria-label="Day"></div></div>
+      <div><label>Time</label><div class="chips" id="b-time" role="group" aria-label="Time"></div></div>
+      <div class="two">
+        <div><label for="b-n">Your name</label><input id="b-n" autocomplete="off" placeholder="Neha Shah"></div>
+        <div><label for="b-p">Phone</label><input id="b-p" inputmode="tel" autocomplete="off" placeholder="98765 43210"></div>
+      </div>
+      <p class="note" id="b-err" style="color:#B4442D;display:none">Please add your name and a 10 digit phone number.</p>
+      <button class="btn" type="submit">Confirm booking</button>
+      <p class="note">This is a demo. Nothing is booked or sent.</p>
+    </div>
+    <div class="done" id="bk-done" aria-live="polite">
+      <div class="tick">✓</div>
+      <h3 id="d-title">You're booked</h3>
+      <p class="note" id="d-text" style="margin-top:6px"></p>
+      <button class="btn ghost" type="button" id="b-again" style="margin-top:18px">Book another</button>
+    </div>
+  </form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><p class="eyebrow">Questions</p><h2>Asked often</h2></div>
+  <div class="faq">
+    <details><summary>Does a root canal hurt?</summary><p>The area is numbed first, so most patients feel pressure, not pain. The dentist will talk you through each step.</p></details>
+    <details><summary>Do you see children?</summary><p>Yes. Kids' slots after 4 PM fit around school, and the first visit is mostly about getting comfortable.</p></details>
+    <details><summary>How much will my treatment cost?</summary><p>The dentist explains the cost after the check-up, before any treatment starts, so you can decide calmly.</p></details>
+    <details><summary>Can I change my appointment?</summary><p>Yes. Reply to the reminder on WhatsApp with 2 and pick another time.</p></details>
+    <details><summary>What should I bring?</summary><p>Any old X-rays or reports, and a list of medicines you take.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Pearlfield Dental Studio</b> · Vile Parle East, Mumbai · Mon to Sat, 10 AM to 8 PM</span>
+  <span>Demo website by <b>CREATIIX</b>. Fictional clinic.</span>
+</div></footer>
+
+<script>
+const T = [
+  ['🦷','Check-up and cleaning','A full check, scaling and polishing in one visit.'],
+  ['⚡','Tooth pain','Same-day emergency slot to find the cause and ease the pain.'],
+  ['🪥','Fillings','Tooth-coloured fillings that match your smile.'],
+  ['🩺','Root canal treatment','Saves a badly decayed tooth, done gently over one or two visits.'],
+  ['😁','Braces and aligners','Metal, ceramic or clear aligners, after a fit check.'],
+  ['✨','Teeth whitening','Brighter teeth in a single, comfortable session.'],
+  ['🔩','Implants and crowns','Replace a missing tooth with one that looks and feels natural.'],
+  ['🧸',"Children's dentistry",'Friendly first visits and check-ups for kids.'],
+];
+const DAYS = ['Today','Tomorrow','Saturday','Monday'];
+const TIMES = {Today:['6:30 PM'],Tomorrow:['11:00 AM','12:30 PM','5:00 PM','7:00 PM'],Saturday:['10:30 AM','1:00 PM','4:00 PM'],Monday:['11:00 AM','5:00 PM','7:00 PM']};
+const $ = (s) => document.querySelector(s);
+const state = {day:'Tomorrow', time:'11:00 AM'};
+
+$('#t-grid').innerHTML = T.map(([i,t,d]) => `<div class="t-card"><i aria-hidden="true">${i}</i><h3>${t}</h3><p>${d}</p><button type="button" data-t="${t}">Book this →</button></div>`).join('');
+$('#b-t').innerHTML = T.map(([,t]) => `<option>${t}</option>`).join('');
+
+function chips(){
+  $('#b-day').innerHTML = DAYS.map(d => `<button type="button" class="chip" data-day="${d}" aria-pressed="${d===state.day}">${d}</button>`).join('');
+  if(!TIMES[state.day].includes(state.time)) state.time = TIMES[state.day][0];
+  $('#b-time').innerHTML = TIMES[state.day].map(t => `<button type="button" class="chip" data-time="${t}" aria-pressed="${t===state.time}">${t}</button>`).join('');
+}
+chips();
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-day],[data-time],[data-t],[data-quick]');
+  if(!b) return;
+  if(b.dataset.day){ state.day = b.dataset.day; chips(); }
+  if(b.dataset.time){ state.time = b.dataset.time; chips(); }
+  if(b.dataset.t){ $('#b-t').value = b.dataset.t; location.hash = 'book'; }
+  if(b.dataset.quick){ const [d,t] = b.dataset.quick.split('|'); state.day = d; state.time = t; if(d==='Today') $('#b-t').value = 'Tooth pain'; chips(); }
+});
+$('#b-t').addEventListener('change', () => { if($('#b-t').value==='Tooth pain'){ state.day='Today'; chips(); } });
+
+$('#bk').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#b-n').value.trim(), phone = $('#b-p').value.replace(/\D/g,'');
+  if(!name || phone.length < 10){ $('#b-err').style.display='block'; return; }
+  $('#b-err').style.display='none';
+  $('#d-title').textContent = `You're booked, ${name.split(' ')[0]}`;
+  $('#d-text').textContent = `${$('#b-t').value} · ${state.day}, ${state.time}. In a real setup a WhatsApp confirmation would arrive now. This is a demo, so nothing was booked.`;
+  $('#bk-fields').style.display='none'; $('#bk-done').classList.add('show');
+});
+$('#b-again').addEventListener('click', () => { $('#bk').reset(); $('#bk-fields').style.display='flex'; $('#bk-done').classList.remove('show'); });
+</script>
+</body>
+</html>

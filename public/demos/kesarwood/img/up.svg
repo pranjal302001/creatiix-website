@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kesarwood Ubtan Face Pack, demo product"><title>Kesarwood Ubtan Face Pack, demo product</title>
+<defs>
+  <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".32"/>
+    <stop offset=".18" stop-color="#000" stop-opacity=".06"/>
+    <stop offset=".32" stop-color="#fff" stop-opacity=".38"/>
+    <stop offset=".40" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset=".75" stop-color="#000" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".34"/>
+  </linearGradient>
+  <linearGradient id="vshade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="cap" x1="0" x2="1">
+    <stop offset="0" stop-color="#2A1A0E"/><stop offset=".3" stop-color="#6A4A33"/>
+    <stop offset=".45" stop-color="#3B2616"/><stop offset="1" stop-color="#1C110A"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2="1">
+    <stop offset="0" stop-color="#8A6326"/><stop offset=".3" stop-color="#F3D99A"/>
+    <stop offset=".45" stop-color="#C79A45"/><stop offset=".8" stop-color="#A57B31"/><stop offset="1" stop-color="#6E4D1C"/>
+  </linearGradient>
+  <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3B2414" stop-opacity=".38"/><stop offset="1" stop-color="#3B2414" stop-opacity="0"/>
+  </radialGradient>
+</defs><ellipse cx="200" cy="352" rx="110.0" ry="14" fill="url(#floor)"/><path d="M118 74 L282 74 L294 330 C294 340 288 346 278 346 L122 346 C112 346 106 340 106 330Z" fill="#C9894E"/><path d="M118 74 L282 74 L294 330 C294 340 288 346 278 346 L122 346 C112 346 106 340 106 330Z" fill="url(#shade)"/><path d="M118 74 L282 74 L294 330 C294 340 288 346 278 346 L122 346 C112 346 106 340 106 330Z" fill="url(#vshade)"/><rect x="118" y="74" width="164" height="22" fill="#B37A43"/><line x1="122" x2="278" y1="104" y2="104" stroke="#7A4E28" stroke-width="2" stroke-dasharray="2 2" opacity=".6"/><circle cx="138" cy="85" r="5" fill="#F3E9DA" opacity=".8"/><rect x="140" y="130" width="120" height="160" rx="6" fill="#FBF4E8"/><rect x="140" y="130" width="120" height="160" rx="6" fill="url(#shade)" opacity=".55"/><circle cx="200.0" cy="150" r="7" fill="none" stroke="#D9822B" stroke-width="1.6"/><circle cx="200.0" cy="150" r="2.4" fill="#D9822B"/><text x="200.0" y="172" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#5A3A22">KESARWOOD</text><line x1="178.0" x2="222.0" y1="180" y2="180" stroke="#D9822B" stroke-width="1.2"/><text x="200.0" y="198" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing=".5" fill="#5A3A22">UBTAN</text><text x="200.0" y="213" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing=".5" fill="#5A3A22">FACE PACK</text><text x="200.0" y="280" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" letter-spacing="1" fill="#5A3A22" opacity=".7">75 G</text><text x="200" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="1.4" fill="#4A2E18" opacity=".75">BESAN · HALDI · SANDALWOOD</text></svg>

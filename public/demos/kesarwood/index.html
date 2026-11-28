@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kesarwood · Skincare for Indian weather (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Kesarwood: demo online store by CREATIIX */
+:root{--cream:#FBF6EE;--sand:#F3E9DA;--brown:#5A3A22;--brown2:#71492C;--saffron:#D9822B;--ink:#2B1D12;--muted:#7A6A5C;--line:#EADFCF;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.demo-bar{background:var(--ink);color:var(--cream);font-size:13px;text-align:center;padding:7px 12px}
+.demo-bar b{color:var(--saffron)}
+.offer{background:var(--saffron);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:var(--brown);letter-spacing:.02em}
+nav{display:flex;gap:26px;font-size:15px;font-weight:600}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+.cart-btn span{background:var(--saffron);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brown);color:#fff;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:13px 24px}
+.btn:hover{background:var(--brown2)}
+.btn.light{background:#fff;color:var(--brown);border:1.5px solid var(--line)}
+.hero{background:linear-gradient(120deg,var(--sand),#F7E2C4)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--saffron)}
+.hero h1{font-size:clamp(44px,6vw,76px);margin:12px 0 14px;color:var(--brown)}
+.hero p{font-size:18px;color:var(--muted);max-width:480px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.shelf{display:flex;justify-content:center;align-items:flex-end;height:320px}
+section{padding:76px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.head h2{font-size:clamp(34px,4vw,48px);color:var(--brown)}
+.head p{color:var(--muted)}
+#quiz{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quiz{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.q{margin-bottom:18px}
+.q p{font-weight:700;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
+.result{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:220px}
+.result h3{font-size:17px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column}
+.p-img{height:230px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.p-img img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.p-card:hover .p-img img{transform:scale(1.05)}
+.thumb{width:46px;height:46px;flex-shrink:0;background:var(--sand);border-radius:10px}
+.p-card h3{font-size:16px;margin-top:12px}
+.p-card .size{font-size:13px;color:var(--muted)}
+.p-card .note{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.p-card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.price{font-weight:800;font-size:18px;color:var(--brown)}
+.add{background:var(--brown);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.add.done{background:var(--saffron)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:11px;font-weight:700;background:var(--sand);color:var(--brown);border-radius:999px;padding:3px 9px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.trust b{display:block;margin-bottom:4px}
+.trust p{font-size:14px;color:var(--muted)}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(43,29,18,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.d-head h3{font-size:20px}
+.x{background:none;border:0;font-size:26px;line-height:1;color:var(--muted)}
+.d-body{flex:1;overflow:auto;padding:16px 20px}
+.line{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.line i{width:42px;height:42px;border-radius:10px;flex-shrink:0}
+.line div{flex:1;font-size:14px;font-weight:600;line-height:1.3}
+.line button{background:none;border:0;color:var(--muted);font-size:13px}
+.d-foot{border-top:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.sum{display:flex;justify-content:space-between;font-size:15px}
+.sum.total{font-weight:800;font-size:17px}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+input{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:12px;color:var(--muted)}
+.ok{text-align:center;padding:40px 10px}
+.ok .tick{width:58px;height:58px;border-radius:50%;background:var(--sand);color:var(--brown);display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800}
+footer{background:var(--ink);color:#D8CBB8;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap,.quiz{grid-template-columns:1fr}
+  .shelf{height:220px}
+  .grid{grid-template-columns:1fr 1fr}
+  .trust{grid-template-columns:1fr 1fr}
+  section{padding:56px 0}
+}
+@media (max-width:540px){
+  .grid,.trust{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo store</b> built by CREATIIX. Kesarwood is fictional; products and prices are not real and nothing is sold.</div>
+<div class="offer">Free shipping above ₹499 · Cash on delivery available</div>
+<header><div class="wrap">
+  <a class="brand" href="#top">Kesarwood</a>
+  <nav><a href="#quiz">Skin quiz</a><a href="#shop">Shop all</a><a href="#why">Why Kesarwood</a></nav>
+  <button class="cart-btn" type="button" id="open-cart" aria-label="Open cart">Cart <span id="count">0</span></button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="eyebrow">Small-batch skincare · made in India</p>
+    <h1>Skincare for Indian weather.</h1>
+    <p>Simple routines with saffron, aloe and ubtan, made for heat, humidity and long days outside.</p>
+    <div class="ctas"><a class="btn" href="#quiz">Find my routine</a><a class="btn light" href="#shop">Shop all</a></div>
+  </div>
+  <div class="shelf" id="shelf" aria-hidden="true"></div>
+</div></div>
+
+<section id="quiz"><div class="wrap quiz">
+  <div>
+    <p class="eyebrow">Skin quiz</p>
+    <h2 style="font-size:clamp(34px,4vw,48px);color:var(--brown);margin:8px 0 10px">Your routine in three taps</h2>
+    <p style="color:var(--muted)">Answer two quick questions and we'll pick what suits you.</p>
+  </div>
+  <div>
+    <div class="q"><p>1. Your skin type</p><div class="chips" id="q-skin"></div></div>
+    <div class="q"><p>2. What do you want help with?</p><div class="chips" id="q-goal"></div></div>
+    <div class="result" id="result" aria-live="polite"><p class="note">Pick your skin type to see your routine.</p></div>
+  </div>
+</div></section>
+
+<section id="shop"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Shop all</p><h2>Six products. That's it.</h2></div><p>Every product does one job, and does it well.</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="why" style="padding-top:0"><div class="wrap">
+  <div class="trust">
+    <div><b>Patch-test friendly</b><p>Every pack carries simple patch-test steps.</p></div>
+    <div><b>Cash on delivery</b><p>Pay at the door, or with UPI at checkout.</p></div>
+    <div><b>Easy returns</b><p>Unopened products back within 7 days.</p></div>
+    <div><b>Damaged? Replaced</b><p>Leaked or broken items are replaced free.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Kesarwood</b> · Skincare for Indian weather · Ships across India</span>
+  <span>Demo store by <b>CREATIIX</b>. Fictional brand.</span>
+</div></footer>
+
+<div id="cart-root">
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" aria-label="Cart">
+    <div class="d-head"><h3>Your cart</h3><button class="x" type="button" id="close-cart" aria-label="Close cart">×</button></div>
+    <div class="d-body" id="d-body"></div>
+    <div class="d-foot" id="d-foot"></div>
+  </aside>
+</div>
+
+<script>
+const P = [
+  {id:'fw',name:'Saffron Glow Face Wash',size:'100 ml',price:349,skin:['Oily','Combination','Normal'],color:'#E9A23B',note:'Gentle daily cleanser with saffron and aloe.',goal:['Tanning','Oil control','Daily care']},
+  {id:'ss',name:'Daily Sunscreen Gel SPF 50',size:'50 g',price:549,skin:['Oily','Combination','Normal','Dry'],color:'#F2C14E',note:'Light gel, no white cast, made for Indian summers.',goal:['Tanning','Daily care','Oil control','Dryness']},
+  {id:'dc',name:'Kesar Day Cream',size:'50 g',price:599,skin:['Dry','Normal'],color:'#D9822B',note:'Soft moisturiser for everyday wear under makeup.',goal:['Dryness','Daily care']},
+  {id:'no',name:'Night Repair Oil',size:'30 ml',price:749,skin:['Dry','Normal'],color:'#8C4A2F',note:'A few drops before bed for soft skin by morning.',goal:['Dryness']},
+  {id:'up',name:'Ubtan Face Pack',size:'75 g',price:449,skin:['Oily','Combination','Normal','Dry'],color:'#C9783A',note:'Weekly pack with besan, haldi and sandalwood.',goal:['Tanning','Oil control']},
+  {id:'ag',name:'Aloe Hydrating Gel',size:'100 g',price:399,skin:['Oily','Combination'],color:'#7FAE6E',note:'Cooling gel moisturiser that sinks in fast.',goal:['Oil control','Daily care']},
+];
+const $ = (s) => document.querySelector(s);
+const rs = (n) => '₹' + n.toLocaleString('en-IN');
+const byId = (id) => P.find(p => p.id === id);
+let cart = [], pay = 'UPI', quiz = {skin:null, goal:null}, placed = null;
+
+$('#shelf').innerHTML = ['no','ss','fw','dc'].map((id,i) => `<img src="img/${id}.svg" alt="" style="width:${[150,180,190,170][i]}px;margin:0 -18px">`).join('');
+$('#grid').innerHTML = P.map(p => `<div class="p-card">
+  <div class="p-img" style="background:linear-gradient(180deg,#fff, ${p.color}26)"><img src="img/${p.id}.svg" alt="${p.name}, demo product" loading="lazy"></div>
+  <div class="tags" style="margin-top:12px">${p.skin.map(s=>`<span>${s}</span>`).join('')}</div>
+  <h3>${p.name}</h3><span class="size">${p.size}</span><p class="note">${p.note}</p>
+  <div class="row"><span class="price">${rs(p.price)}</span><button class="add" type="button" data-add="${p.id}">Add to cart</button></div></div>`).join('');
+
+const chipRow = (el, key, opts) => { el.innerHTML = opts.map(o => `<button type="button" class="chip" data-q="${key}" data-v="${o}" aria-pressed="${quiz[key]===o}">${o}</button>`).join(''); };
+function renderQuiz(){
+  chipRow($('#q-skin'),'skin',['Oily','Dry','Combination','Normal']);
+  chipRow($('#q-goal'),'goal',['Tanning','Oil control','Dryness','Daily care']);
+  if(!quiz.skin){ return; }
+  let picks = P.filter(p => p.skin.includes(quiz.skin) && (!quiz.goal || p.goal.includes(quiz.goal)));
+  if(!picks.some(p=>p.id==='ss')) picks = [...picks, byId('ss')];
+  picks = picks.slice(0,3);
+  const sum = picks.reduce((s,p)=>s+p.price,0);
+  $('#result').innerHTML = `<h3>Your ${quiz.skin.toLowerCase()} skin routine${quiz.goal?` for ${quiz.goal.toLowerCase()}`:''}</h3>` +
+    picks.map(p => `<div class="line"><img class="thumb" src="img/${p.id}.svg" alt=""><div>${p.name}<br><span class="note">${rs(p.price)}</span></div></div>`).join('') +
+    `<button class="btn" type="button" data-all="${picks.map(p=>p.id).join(',')}" style="width:100%;margin-top:8px">Add all ${picks.length} · ${rs(sum)}</button><p class="note" style="margin-top:8px">Do a small patch test before using anything new.</p>`;
+}
+renderQuiz();
+
+function renderCart(){
+  $('#count').textContent = cart.length;
+  document.querySelectorAll('[data-add]').forEach(b => { const n = cart.filter(id=>id===b.dataset.add).length; b.textContent = n ? `In cart (${n})` : 'Add to cart'; b.classList.toggle('done', !!n); });
+  if(placed){
+    $('#d-body').innerHTML = `<div class="ok"><div class="tick">✓</div><h3 class="serif" style="font-size:26px">Order placed</h3><p class="note" style="margin-top:8px">Order #${placed.id} · ${rs(placed.total)} · ${placed.pay}.<br>${placed.pay==='Cash on delivery'?'In a real store you would get a WhatsApp message to confirm this COD order.':'In a real store you would get a WhatsApp confirmation and tracking link.'}<br>This is a demo, so nothing was ordered.</p></div>`;
+    $('#d-foot').innerHTML = `<button class="btn light" type="button" id="again">Keep shopping</button>`;
+    return;
+  }
+  if(!cart.length){ $('#d-body').innerHTML = '<p class="note" style="text-align:center;padding:40px 0">Your cart is empty.</p>'; $('#d-foot').innerHTML=''; return; }
+  const items = cart.reduce((s,id)=>s+byId(id).price,0), ship = items >= 499 ? 0 : 49;
+  $('#d-body').innerHTML = cart.map((id,i) => `<div class="line"><img class="thumb" src="img/${id}.svg" alt=""><div>${byId(id).name}<br><span class="note">${rs(byId(id).price)}</span></div><button type="button" data-rm="${i}">Remove</button></div>`).join('') +
+    `<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <div><label for="c-n">Name</label><input id="c-n" placeholder="Ishita Rao" autocomplete="off"></div>
+      <div><label for="c-a">City and pincode</label><input id="c-a" placeholder="Pune 411001" autocomplete="off"></div>
+      <div><label>Pay with</label><div class="pay">${['UPI','Cash on delivery'].map(m=>`<button type="button" class="chip" data-pay="${m}" aria-pressed="${pay===m}">${m}</button>`).join('')}</div></div>
+      <p class="note" id="c-err" style="color:#A2452A;display:none">Please add your name and city.</p>
+    </div>`;
+  $('#d-foot').innerHTML = `<div class="sum"><span>Items</span><span>${rs(items)}</span></div><div class="sum"><span>Shipping</span><span>${ship?rs(ship):'Free'}</span></div><div class="sum total"><span>Total</span><span>${rs(items+ship)}</span></div><button class="btn" type="button" id="place">Place order</button><p class="note">Demo store. Nothing is charged or shipped.</p>`;
+}
+renderCart();
+
+const openCart = (v) => document.getElementById('cart-root').classList.toggle('open', v);
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button,[data-q]'); if(!t) return;
+  if(t.id==='open-cart') openCart(true);
+  if(t.id==='close-cart') openCart(false);
+  if(t.dataset.add){ cart.push(t.dataset.add); renderCart(); }
+  if(t.dataset.all){ cart.push(...t.dataset.all.split(',')); renderCart(); openCart(true); }
+  if(t.dataset.rm){ cart.splice(+t.dataset.rm,1); renderCart(); }
+  if(t.dataset.q){ quiz[t.dataset.q] = t.dataset.v; renderQuiz(); }
+  if(t.dataset.pay){ pay = t.dataset.pay; const n=$('#c-n').value, a=$('#c-a').value; renderCart(); $('#c-n').value=n; $('#c-a').value=a; }
+  if(t.id==='place'){
+    if(!$('#c-n').value.trim() || !$('#c-a').value.trim()){ $('#c-err').style.display='block'; return; }
+    const items = cart.reduce((s,id)=>s+byId(id).price,0);
+    placed = {id:'KW'+(1043+Math.floor(Math.random()*50)), total: items + (items>=499?0:49), pay};
+    cart = []; renderCart();
+  }
+  if(t.id==='again'){ placed = null; renderCart(); openCart(false); }
+});
+$('#scrim').addEventListener('click', () => openCart(false));
+</script>
+</body>
+</html>

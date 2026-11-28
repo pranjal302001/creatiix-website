@@ -14,6 +14,9 @@ const Blogs = lazy(() => import('./pages/Blogs'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const DemoProject = lazy(() => import('./pages/DemoProject'));
+const ClinicDemo = lazy(() => import('./pages/ClinicDemo'));
+const D2CDemo = lazy(() => import('./pages/D2CDemo'));
+const CoachingDemo = lazy(() => import('./pages/CoachingDemo'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const ServicePage = lazy(() => import('./pages/ServicePage'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
@@ -186,6 +189,9 @@ export function AppLayout() {
                     ))}
                     <Route path="/portfolio" element={<PortfolioPage />} />
                     <Route path="/demo" element={<DemoProject />} />
+                    <Route path="/demo/clinic" element={<ClinicDemo />} />
+                    <Route path="/demo/d2c" element={<D2CDemo />} />
+                    <Route path="/demo/coaching" element={<CoachingDemo />} />
                     <Route path="/privacy" element={<Privacy />} />
                     {SHOW_BLOG && <Route path="/blogs" element={<Blogs />} />}
                     {SHOW_BLOG && <Route path="/blogs/:id" element={<BlogPost />} />}

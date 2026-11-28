@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kesarwood Aloe Hydrating Gel, demo product"><title>Kesarwood Aloe Hydrating Gel, demo product</title>
+<defs>
+  <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".32"/>
+    <stop offset=".18" stop-color="#000" stop-opacity=".06"/>
+    <stop offset=".32" stop-color="#fff" stop-opacity=".38"/>
+    <stop offset=".40" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset=".75" stop-color="#000" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".34"/>
+  </linearGradient>
+  <linearGradient id="vshade" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="cap" x1="0" x2="1">
+    <stop offset="0" stop-color="#2A1A0E"/><stop offset=".3" stop-color="#6A4A33"/>
+    <stop offset=".45" stop-color="#3B2616"/><stop offset="1" stop-color="#1C110A"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2="1">
+    <stop offset="0" stop-color="#8A6326"/><stop offset=".3" stop-color="#F3D99A"/>
+    <stop offset=".45" stop-color="#C79A45"/><stop offset=".8" stop-color="#A57B31"/><stop offset="1" stop-color="#6E4D1C"/>
+  </linearGradient>
+  <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3B2414" stop-opacity=".38"/><stop offset="1" stop-color="#3B2414" stop-opacity="0"/>
+  </radialGradient>
+</defs><ellipse cx="200" cy="352" rx="95.0" ry="14" fill="url(#floor)"/><rect x="128" y="196" width="144" height="150" rx="22" fill="#86B672"/><rect x="128" y="196" width="144" height="150" rx="22" fill="url(#shade)"/><rect x="128" y="196" width="144" height="150" rx="22" fill="url(#vshade)"/><rect x="120" y="146" width="160" height="56" rx="12" fill="#F4F1EA"/><rect x="120" y="146" width="160" height="56" rx="12" fill="url(#shade)"/><line x1="126" x2="126" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="131" x2="131" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="136" x2="136" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="141" x2="141" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="146" x2="146" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="151" x2="151" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="156" x2="156" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="161" x2="161" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="166" x2="166" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="171" x2="171" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="176" x2="176" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="181" x2="181" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="186" x2="186" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="191" x2="191" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="196" x2="196" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="201" x2="201" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="206" x2="206" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="211" x2="211" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="216" x2="216" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="221" x2="221" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="226" x2="226" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="231" x2="231" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="236" x2="236" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="241" x2="241" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="246" x2="246" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="251" x2="251" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="256" x2="256" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="261" x2="261" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="266" x2="266" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="271" x2="271" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><line x1="276" x2="276" y1="152" y2="198" stroke="#000" stroke-opacity=".07"/><rect x="150" y="214" width="100" height="116" rx="6" fill="#FBF4E8"/><rect x="150" y="214" width="100" height="116" rx="6" fill="url(#shade)" opacity=".55"/><text x="200.0" y="236" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#5A3A22">KESARWOOD</text><line x1="178.0" x2="222.0" y1="244" y2="244" stroke="#D9822B" stroke-width="1.2"/><text x="200.0" y="262" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing=".5" fill="#5A3A22">ALOE</text><text x="200.0" y="277" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing=".5" fill="#5A3A22">HYDRATING GEL</text><text x="200.0" y="320" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" letter-spacing="1" fill="#5A3A22" opacity=".7">100 G</text></svg>

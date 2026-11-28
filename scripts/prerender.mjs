@@ -9,7 +9,7 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const ROUTES = ['/', '/services', '/portfolio', '/demo', '/privacy'];
+const ROUTES = ['/', '/services', '/portfolio', '/demo', '/demo/clinic', '/demo/d2c', '/demo/coaching', '/privacy'];
 const NOT_FOUND = '/404'; // rendered as the "Page not found" screen, saved as 404.html
 
 const dist = path.resolve('dist');
