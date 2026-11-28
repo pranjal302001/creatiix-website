@@ -123,7 +123,7 @@ export default function Contact() {
                             <MessageCircle className="w-4 h-4" />
                             {sent ? 'Opened in WhatsApp ✓' : 'Send on WhatsApp'}
                         </button>
-                        <p className="text-ink/40 text-[13px] text-center shrink-0">
+                        <p className="text-ink/60 text-[13px] text-center shrink-0">
                             Nothing is sent until you press send in WhatsApp. <Link to="/privacy" className="underline underline-offset-4 hover:text-accent transition-colors">Privacy Policy</Link>
                         </p>
                     </form>

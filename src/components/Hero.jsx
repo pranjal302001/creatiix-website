@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Link } from "react-router-dom";
-import { whenIntroDone, goToContact } from "../lib/site";
+import { whenIntroDone, afterIntroIdle, goToContact } from "../lib/site";
 import Bird3D from "./Bird3D";
 
 export default function Hero() {
@@ -11,10 +11,17 @@ export default function Hero() {
     const agencyNameRef = useRef(null);
 
     useEffect(() => {
-        // three.js is large, so it is fetched separately after the page has painted.
+        // three.js is large, so it is fetched only after the intro has lifted and the
+        // text and buttons are on screen. On an upright phone most of the wave's
+        // width is off-screen, so phones draw only the middle 40 columns (same
+        // spacing, same look, 60% fewer dots) without edge smoothing.
         let cancelled = false;
         let cleanup = () => {};
-        import('three').then((THREE) => {
+        const phone = window.matchMedia('(max-width: 767px)').matches;
+        const COLS = phone ? 40 : 100;
+        const ROWS = 30;
+        const GAP = 1.5;
+        const stopWaiting = afterIntroIdle(() => import('three').then((THREE) => {
             if (cancelled || !canvasRef.current) return;
             // Elegant Particle Wave Setup
             const scene = new THREE.Scene();
@@ -23,23 +30,27 @@ export default function Hero() {
             camera.position.y = 10;
             camera.lookAt(0, 0, 0);
 
-            const renderer = new THREE.WebGLRenderer({ canvas: canvasRef.current, alpha: true, antialias: true });
+            const renderer = new THREE.WebGLRenderer({ canvas: canvasRef.current, alpha: true, antialias: !phone });
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            // Phones draw the wave at normal (1x) resolution: the dots are soft and
+            // large, so it looks the same, at a quarter of the pixels.
+            const fullRatio = Math.min(window.devicePixelRatio, 2);
+            const ratio = phone ? 1 : fullRatio;
+            renderer.setPixelRatio(ratio);
 
             // Particle geometry
             const geometry = new THREE.BufferGeometry();
-            const count = 3000;
+            const count = COLS * ROWS;
             const positions = new Float32Array(count * 3);
             const scales = new Float32Array(count);
 
             let i = 0, j = 0;
-            for (let ix = 0; ix < 100; ix++) {
-                for (let iy = 0; iy < 30; iy++) {
-                    // Arrange in a grid
-                    positions[i] = ix * 1.5 - 75; // x
-                    positions[i + 1] = 0;         // y
-                    positions[i + 2] = iy * 1.5 - 22.5; // z
+            for (let ix = 0; ix < COLS; ix++) {
+                for (let iy = 0; iy < ROWS; iy++) {
+                    // Arrange in a grid, centred on the origin
+                    positions[i] = ix * GAP - (COLS * GAP) / 2; // x
+                    positions[i + 1] = 0;                       // y
+                    positions[i + 2] = iy * GAP - (ROWS * GAP) / 2; // z
                     scales[j] = 1;
                     i += 3;
                     j++;
@@ -53,12 +64,16 @@ export default function Hero() {
             const material = new THREE.ShaderMaterial({
                 uniforms: {
                     color: { value: new THREE.Color(0xFF7A00) },
+                    // Dot size is in drawn pixels, so scale it with the resolution
+                    // to keep dots the same size on screen.
+                    sizeFactor: { value: ratio / fullRatio },
                 },
                 vertexShader: `
             attribute float scale;
+            uniform float sizeFactor;
             void main() {
               vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-              gl_PointSize = scale * (300.0 / -mvPosition.z);
+              gl_PointSize = scale * (300.0 / -mvPosition.z) * sizeFactor;
               gl_Position = projectionMatrix * mvPosition;
             }
           `,
@@ -89,7 +104,13 @@ export default function Hero() {
 
             let countTime = 0;
 
+            // Stop drawing while the hero is scrolled out of view (saves battery).
+            let onScreen = true;
+            const watcher = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; });
+            watcher.observe(canvasRef.current);
+
             renderer.setAnimationLoop(() => {
+                if (!onScreen) return;
                 targetX = mouseX * 0.1;
                 targetY = mouseY * 0.1;
 
@@ -101,13 +122,13 @@ export default function Hero() {
                 const scales = particles.geometry.attributes.scale.array;
 
                 let i = 0, j = 0;
-                for (let ix = 0; ix < 100; ix++) {
-                    for (let iy = 0; iy < 30; iy++) {
+                for (let ix = 0; ix < COLS; ix++) {
+                    for (let iy = 0; iy < ROWS; iy++) {
                         // Sine wave animation
                         positions[i + 1] = (Math.sin((ix + countTime) * 0.3) * 2) +
                             (Math.sin((iy + countTime) * 0.5) * 2);
-                        scales[j] = (Math.sin((ix + countTime) * 0.3) + 1) * 1.5 +
-                            (Math.sin((iy + countTime) * 0.5) + 1) * 1.5;
+                        scales[j] = ((Math.sin((ix + countTime) * 0.3) + 1) * 1.5 +
+                            (Math.sin((iy + countTime) * 0.5) + 1) * 1.5);
                         i += 3;
                         j++;
                     }
@@ -129,14 +150,15 @@ export default function Hero() {
 
             cleanup = () => {
                 renderer.setAnimationLoop(null);
+                watcher.disconnect();
                 window.removeEventListener('mousemove', handleMouseMove);
                 window.removeEventListener('resize', handleResize);
                 renderer.dispose();
                 geometry.dispose();
                 material.dispose();
             };
-        });
-        return () => { cancelled = true; cleanup(); };
+        }));
+        return () => { cancelled = true; stopWaiting(); cleanup(); };
     }, []);
 
     useEffect(() => {

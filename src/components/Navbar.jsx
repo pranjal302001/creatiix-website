@@ -71,9 +71,9 @@ export default function Navbar() {
 
                 {/* Brand */}
                 <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label="CREATIIX home">
-                    <img src="/brand/mark.png" alt="" className="h-8 md:h-9 w-auto" />
-                    <img src="/brand/wordmark-ivory.png" alt="CREATIIX" className="logo-for-dark h-[18px] md:h-5 w-auto" />
-                    <img src="/brand/wordmark-charcoal.png" alt="CREATIIX" className="logo-for-light h-[18px] md:h-5 w-auto" />
+                    <img src="/brand/mark.webp" width="308" height="284" alt="" className="h-8 md:h-9 w-auto" />
+                    <img src="/brand/wordmark-ivory.webp" width="513" height="93" alt="CREATIIX" className="logo-for-dark h-[18px] md:h-5 w-auto" />
+                    <img src="/brand/wordmark-charcoal.webp" width="513" height="93" alt="CREATIIX" className="logo-for-light h-[18px] md:h-5 w-auto" />
                 </Link>
 
                 {/* Links */}

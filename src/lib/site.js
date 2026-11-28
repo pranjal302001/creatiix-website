@@ -47,6 +47,26 @@ export function finishIntro() {
     waiting.splice(0).forEach((fn) => fn());
 }
 
+// Heavy extras (3D scenes, the chat button) wait until the intro has lifted and
+// the browser has a quiet moment, so text and buttons are usable first.
+// Returns a function that cancels the wait.
+export function afterIntroIdle(fn) {
+    let cancelled = false;
+    let handle = null;
+    whenIntroDone(() => {
+        if (cancelled) return;
+        const run = () => { if (!cancelled) fn(); };
+        handle = window.requestIdleCallback
+            ? window.requestIdleCallback(run, { timeout: 1500 })
+            : window.setTimeout(run, 300);
+    });
+    return () => {
+        cancelled = true;
+        if (handle == null) return;
+        if (window.cancelIdleCallback) window.cancelIdleCallback(handle); else window.clearTimeout(handle);
+    };
+}
+
 export function markIntroSeen() {
     try { sessionStorage.setItem('creatiix-intro', '1'); } catch (e) { /* ignore */ }
 }

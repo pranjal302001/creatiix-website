@@ -160,7 +160,7 @@ export default function Testimonials() {
                                                 </div>
                                             </div>
                                             <div>
-                                                <h4 className="font-display font-bold text-ink tracking-wide text-sm">{testi.name}</h4>
+                                                <p className="font-display font-bold text-ink tracking-wide text-sm">{testi.name}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -191,7 +191,7 @@ export default function Testimonials() {
                                                 </div>
                                             </div>
                                             <div>
-                                                <h4 className="font-display font-bold text-ink tracking-wide text-sm">{testi.name}</h4>
+                                                <p className="font-display font-bold text-ink tracking-wide text-sm">{testi.name}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -251,6 +251,8 @@ export default function Testimonials() {
                                             type="button"
                                             key={star}
                                             onClick={() => handleRatingClick(star)}
+                                            aria-label={`${star} star${star > 1 ? 's' : ''}`}
+                                            aria-pressed={star <= formData.rating}
                                             className="focus:outline-none transition-transform hover:scale-110"
                                         >
                                             <Star className={`w-8 h-8 ${star <= formData.rating ? 'text-accent fill-accent' : 'text-ink/20 border-ink/20'} transition-colors duration-300`} />

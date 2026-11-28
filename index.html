@@ -31,15 +31,43 @@
   <style>
     /* Ready-made page HTML (for search engines) stays out of sight until the app starts, so nothing flashes before the logo intro. */
     #root[data-prerendered] { visibility: hidden; }
+
+    /* Logo loader. It is part of the page itself (added by the script at the top of
+       <body>), so the video starts while the rest of the site is still downloading.
+       src/components/Intro.jsx takes it over once the app starts. */
+    #intro-shell { position: fixed; inset: 0; z-index: 200; background: #0a1013; overflow: hidden; cursor: pointer; }
+    #intro-shell video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: none; }
+    #intro-shell p { position: absolute; bottom: 2rem; left: 0; right: 0; margin: 0; text-align: center; font: 13px 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 244, 230, 0.6); }
+    @media (orientation: portrait) {
+      #intro-shell video { width: 170vw; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent); }
+    }
+    @media (orientation: landscape) {
+      #intro-shell video { width: 100%; height: 100%; object-fit: cover; }
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Outfit:wght@100..900&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    rel="stylesheet">
+  <!-- Fonts load without holding up the first paint; the page shows system
+       fonts for a moment if they arrive late (display=swap). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Outfit:wght@300..700&family=Instrument+Serif:ital@1&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Outfit:wght@300..700&family=Instrument+Serif:ital@1&family=Space+Mono:wght@400;700&display=swap"></noscript>
 </head>
 
 <body class="font-body antialiased overflow-x-hidden selection:bg-accent selection:text-onaccent">
+  <script>
+    // First visit in this browser session: start the logo loader right away.
+    // Phones play it at double speed (about 2 seconds instead of 4).
+    // Same rules as SHOW_INTRO in src/lib/site.js; reduced-motion visitors get
+    // the short still-logo version from Intro.jsx instead.
+    (function () {
+      try { if (sessionStorage.getItem('creatiix-intro')) return; } catch (e) { return; }
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.body.insertAdjacentHTML('afterbegin',
+        '<div id="intro-shell"><video src="/brand/intro.mp4" muted playsinline autoplay preload="auto" aria-label="CREATIIX logo animation"></video><p>Skip intro</p></div>');
+      var v = document.querySelector('#intro-shell video');
+      if (window.matchMedia && matchMedia('(max-width: 767px)').matches) { v.defaultPlaybackRate = 2; v.playbackRate = 2; }
+    })();
+  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

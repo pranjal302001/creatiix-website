@@ -214,7 +214,7 @@ export function DesignBoard({ className = '' }) {
         <Frame className={className}>
             <div className="p-5 grid grid-cols-5 gap-3">
                 <div className="col-span-3 aspect-[4/3] rounded-xl bg-ink/10 flex items-center justify-center">
-                    <img src="/brand/mark.png" alt="" className="w-1/2 h-auto" />
+                    <img src="/brand/mark.webp" width="308" height="284" alt="" className="w-1/2 h-auto" />
                 </div>
                 <div className="col-span-2 flex flex-col gap-3">
                     <div className="flex-1 rounded-xl bg-brand" />

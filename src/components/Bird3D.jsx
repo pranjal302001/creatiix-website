@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { afterIntroIdle } from '../lib/site';
 
 // The logo's origami bird as a small 3D object. Each piece of the mark is an
 // extruded shape, folded slightly out of plane, so it reads as paper when it turns.
@@ -107,19 +108,20 @@ export default function Bird3D({ className = '' }) {
 
         // Retry the download once: a dropped connection should not cost the logo.
         const load = () => import('three').catch(() => new Promise((r) => setTimeout(r, 1500)).then(() => import('three')));
-        load()
+        // Fetched after the intro, once the page's text and buttons are on screen.
+        const stopWaiting = afterIntroIdle(() => load()
             .then((THREE) => {
                 if (cancelled) return;
                 start(THREE);
             })
-            .catch(() => { if (!cancelled) setFlat(true); });
+            .catch(() => { if (!cancelled) setFlat(true); }));
 
-        return () => { cancelled = true; cleanup(); };
+        return () => { cancelled = true; stopWaiting(); cleanup(); };
     }, []);
 
     return (
         <div ref={mountRef} className={`flex items-center justify-center ${className}`} aria-hidden="true">
-            {flat && <img src="/brand/mark.png" alt="" className="absolute inset-0 m-auto w-3/4 h-auto animate-bird-float" />}
+            {flat && <img src="/brand/mark.webp" width="308" height="284" alt="" className="absolute inset-0 m-auto w-3/4 h-auto animate-bird-float" />}
         </div>
     );
 }

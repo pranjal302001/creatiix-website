@@ -19,7 +19,7 @@ const ServicePage = lazy(() => import('./pages/ServicePage'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 import { usePageMeta } from './lib/usePageMeta';
 import { servicePageSlugs } from './data/servicePages';
-import { SHOW_INTRO, setLenis, scrollToTop, scrollToId, SHOW_BLOG } from './lib/site';
+import { SHOW_INTRO, setLenis, scrollToTop, scrollToId, SHOW_BLOG, afterIntroIdle } from './lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,7 +57,7 @@ function NotFound() {
         <div className="relative min-h-screen bg-background flex items-center justify-center px-6 overflow-hidden">
             <i className="glow glow-flame w-[50rem] h-[30rem] left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2" />
             <div className="relative glass max-w-xl w-full p-10 md:p-14 text-center flex flex-col items-center">
-                <img src="/brand/mark.png" alt="" className="w-16 h-auto mb-8" />
+                <img src="/brand/mark.webp" width="308" height="284" alt="" className="w-16 h-auto mb-8" />
                 <p className="font-mono text-accent tracking-[0.16em] uppercase text-[13px] mb-4">Error 404</p>
                 <h1 className="font-display font-bold text-4xl md:text-6xl tracking-tight leading-[1.02] text-ink mb-5">
                     Page <span className="font-drama italic font-normal text-grad">not found.</span>
@@ -87,6 +87,9 @@ export default function App() {
 // Exported so the build-time renderer can wrap it in its own router.
 export function AppLayout() {
     const [showIntro, setShowIntro] = useState(SHOW_INTRO);
+    // The chat button is not needed in the first moments, so it loads afterwards.
+    const [showChat, setShowChat] = useState(false);
+    useEffect(() => afterIntroIdle(() => setShowChat(true)), []);
     const dotRef = useRef(null);
     const ringRef = useRef(null);
 
@@ -193,7 +196,7 @@ export function AppLayout() {
 
             <Contact />
 
-            <Suspense fallback={null}><ChatWidget /></Suspense>
+            {showChat && <Suspense fallback={null}><ChatWidget /></Suspense>}
         </>
     );
 }
