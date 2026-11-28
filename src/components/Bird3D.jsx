@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { afterIntroIdle } from '../lib/site';
+import { take3DTurn } from '../lib/site';
 
 // The logo's origami bird as a small 3D object. Each piece of the mark is an
 // extruded shape, folded slightly out of plane, so it reads as paper when it turns.
@@ -84,14 +84,14 @@ export default function Bird3D({ className = '' }) {
 
             const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const clock = new THREE.Clock();
-            renderer.setAnimationLoop(() => {
+            const frame = () => {
                 const t = still ? 0 : clock.getElapsedTime();
                 // Gentle sway instead of a full spin, so the logo stays recognisable.
                 bird.rotation.y += ((Math.sin(t * 0.6) * 0.55 + mouseX * 0.7) - bird.rotation.y) * 0.06;
                 bird.rotation.x += ((Math.sin(t * 0.45) * 0.1 + mouseY * 0.35) - bird.rotation.x) * 0.06;
                 bird.position.y = Math.sin(t * 1.1) * 8;
                 renderer.render(scene, camera);
-            });
+            };
 
             cleanup = () => {
                 renderer.setAnimationLoop(null);
@@ -104,15 +104,21 @@ export default function Bird3D({ className = '' }) {
                 renderer.forceContextLoss();
                 renderer.domElement.remove();
             };
+
+            // Prepare the shaders in the background, then start drawing.
+            return renderer.compileAsync(scene, camera).then(() => {
+                if (!cancelled) renderer.setAnimationLoop(frame);
+            });
         };
 
         // Retry the download once: a dropped connection should not cost the logo.
         const load = () => import('three').catch(() => new Promise((r) => setTimeout(r, 1500)).then(() => import('three')));
-        // Fetched after the intro, once the page's text and buttons are on screen.
-        const stopWaiting = afterIntroIdle(() => load()
+        // Fetched after the intro, once the page's text and buttons are on screen,
+        // and after the hero wave has finished setting up.
+        const stopWaiting = take3DTurn(() => load()
             .then((THREE) => {
                 if (cancelled) return;
-                start(THREE);
+                return start(THREE);
             })
             .catch(() => { if (!cancelled) setFlat(true); }));
 

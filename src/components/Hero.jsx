@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Link } from "react-router-dom";
-import { whenIntroDone, afterIntroIdle, goToContact } from "../lib/site";
+import { whenIntroDone, take3DTurn, goToContact } from "../lib/site";
 import Bird3D from "./Bird3D";
 
 export default function Hero() {
@@ -21,7 +21,7 @@ export default function Hero() {
         const COLS = phone ? 40 : 100;
         const ROWS = 30;
         const GAP = 1.5;
-        const stopWaiting = afterIntroIdle(() => import('three').then((THREE) => {
+        const stopWaiting = take3DTurn(() => import('three').then((THREE) => {
             if (cancelled || !canvasRef.current) return;
             // Elegant Particle Wave Setup
             const scene = new THREE.Scene();
@@ -109,7 +109,7 @@ export default function Hero() {
             const watcher = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; });
             watcher.observe(canvasRef.current);
 
-            renderer.setAnimationLoop(() => {
+            const frame = () => {
                 if (!onScreen) return;
                 targetX = mouseX * 0.1;
                 targetY = mouseY * 0.1;
@@ -139,7 +139,7 @@ export default function Hero() {
 
                 countTime += 0.05;
                 renderer.render(scene, camera);
-            });
+            };
 
             const handleResize = () => {
                 camera.aspect = window.innerWidth / window.innerHeight;
@@ -157,6 +157,12 @@ export default function Hero() {
                 geometry.dispose();
                 material.dispose();
             };
+
+            // Prepare the shaders in the background (where the browser supports it)
+            // instead of freezing the page on the first frame, then start drawing.
+            return renderer.compileAsync(scene, camera).then(() => {
+                if (!cancelled) renderer.setAnimationLoop(frame);
+            });
         }));
         return () => { cancelled = true; stopWaiting(); cleanup(); };
     }, []);

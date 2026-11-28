@@ -67,6 +67,22 @@ export function afterIntroIdle(fn) {
     };
 }
 
+// The two 3D scenes (hero wave, logo bird) start one after the other, each in its
+// own quiet moment, so their set-up never piles into one long freeze. `fn` returns
+// a promise that settles once its scene is ready; the next scene waits for it.
+// Returns a function that cancels this scene (the queue still moves on).
+let turn = Promise.resolve();
+export function take3DTurn(fn) {
+    let cancelled = false;
+    turn = turn.then(() => new Promise((done) => {
+        afterIntroIdle(() => {
+            if (cancelled) { done(); return; }
+            Promise.resolve().then(fn).catch(() => {}).finally(done);
+        });
+    }));
+    return () => { cancelled = true; };
+}
+
 export function markIntroSeen() {
     try { sessionStorage.setItem('creatiix-intro', '1'); } catch (e) { /* ignore */ }
 }
